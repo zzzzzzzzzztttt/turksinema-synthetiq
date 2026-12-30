@@ -7,6 +7,7 @@ In compliance with Synthetiq Player's architecture (strict 1 site per module ZIP
 | Module | Target Provider | Category | Features | Direct ZIP Link |
 |---|---|---|---|---|
 | **HDFilmCehennemi Source** (`hdfilmcehennemi2-source-v1`) | `hdfilmcehennemi2.biz` | Movies & TV Series | **Dedicated "Altyazılı" (Original Audio + Turkish CC) & "Dublaj" (Turkish Audio)** streams via VIP & VidMoly. Multi-server fallback, inlined WebVTT subtitles, instant Meilisearch JSON search, and zero audio track conflicts on iOS AVPlayer. | [Download ZIP](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/hdfilmcehennemi2-source-v1.zip) |
+| **SetFilmizle Source** (`setfilmizle-source-v1`) | `setfilmizle.ltd` | Movies & TV Series | **1080p Full HD Movies & Series with native dual-audio HLS (English Original + Turkish Dub)** via SetPlay, inlined WebVTT subtitles (TR/EN/Forced), instant English/Turkish live search, and widescreen Hero carousel. | [Download ZIP](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/setfilmizle-source-v1.zip) |
 | **AsyaDizi Source** (`asyadizi-source-v1`) | `asyadizi.com` | Asian Dramas (K-Drama & C-Drama) | **Dedicated Asian Drama catalogue** with verified OK.ru master HLS, Mail.ru direct 720p MP4, and multi-kaynak (Kaynak 1..4) automatic fallback. High-bitrate 1080p/720p streams with zero WebTorrent/P2P junk. | [Download ZIP](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/asyadizi-source-v1.zip) |
 | **WebDramaTurkey Source** (`webdramaturkey-source-v1`) | `webdramaturkey2.com` | Asian Dramas, Movies & Anime | **Korean, Chinese & Japanese Dramas, Movies, Shows & Anime** with ad-free WDT FirePlayer HLS, VidMoly HLS, and OK.ru fallback. Rate-limit safe sequential source resolution, full-res Hero backdrops, and fast `/arama/` search. | [Download ZIP](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/webdramaturkey-source-v1.zip) |
 | **KoreDiziizle Source** (`korediziizle-source-v1`) | `korediziizletr.org` | Asian Dramas & Movies | **Korean, Chinese & Asian Dramas & Asian Movies** with Ok.ru (Direct 1080p/720p MP4 & Adaptive HLS), Vidmoly, and VK Video streams, instant autocomplete search, and multi-shelf Home discovery. | [Download ZIP](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/korediziizle-source-v1.zip) |
@@ -26,8 +27,9 @@ In compliance with Synthetiq Player's architecture (strict 1 site per module ZIP
 
 ### Option 1: Direct Module Import (Recommended)
 1. On your iPhone, download any or all of the module ZIP files (or the all-in-one bundle):
-   - 📦 **All-in-One Bundle (All 13 Modules):** [turksinema-bundle.zip](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/bundles/turksinema-bundle.zip)
+   - 📦 **All-in-One Bundle (All 14 Modules):** [turksinema-bundle.zip](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/bundles/turksinema-bundle.zip)
    - [hdfilmcehennemi2-source-v1.zip](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/hdfilmcehennemi2-source-v1.zip)
+   - [setfilmizle-source-v1.zip](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/setfilmizle-source-v1.zip)
    - [asyadizi-source-v1.zip](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/asyadizi-source-v1.zip)
    - [webdramaturkey-source-v1.zip](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/webdramaturkey-source-v1.zip)
    - [korediziizle-source-v1.zip](https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/korediziizle-source-v1.zip)
@@ -57,4 +59,4 @@ In compliance with Synthetiq Player's architecture (strict 1 site per module ZIP
    ```text
    https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/repository.json
    ```
-4. All 13 modules will appear in your repository list for 1-tap installation.
+4. All 14 modules will appear in your repository list for 1-tap installation.
