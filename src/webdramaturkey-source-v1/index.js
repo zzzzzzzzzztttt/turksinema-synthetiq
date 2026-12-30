@@ -56,21 +56,38 @@ function slugToTitle(url) {
     .join(' ');
 }
 
-function readResponseBody(res) {
-  if (!res) return Promise.resolve('');
-  if (typeof res === 'string') return Promise.resolve(res);
-  if (typeof res.body === 'string' && res.body) return Promise.resolve(res.body);
-  if (typeof res.response === 'string' && res.response) return Promise.resolve(res.response);
+async function readResponseBody(res) {
+  if (!res) return '';
+  if (typeof res === 'string') return res;
+  if (typeof res.body === 'string' && res.body) return res.body;
+  if (typeof res.response === 'string' && res.response) return res.response;
+  if (typeof res.data === 'string' && res.data) return res.data;
+  if (res.data != null && typeof res.data === 'object' && typeof res.data.getReader !== 'function') {
+    try {
+      const s = JSON.stringify(res.data);
+      if (s && s !== '{}') return s;
+    } catch (_) {}
+  }
   if (typeof res.text === 'function') {
-    return res.text().then(t => (typeof t === 'string' ? t : '')).catch(() => '');
+    try {
+      const t = await res.text();
+      if (typeof t === 'string' && t) return t;
+    } catch (_) {}
   }
   if (res.json != null) {
-    if (typeof res.json === 'function') {
-      return res.json().then(v => (typeof v === 'string' ? v : JSON.stringify(v))).catch(() => '');
-    }
-    try { return Promise.resolve(typeof res.json === 'string' ? res.json : JSON.stringify(res.json)); } catch (_) {}
+    try {
+      const v = typeof res.json === 'function' ? await res.json() : res.json;
+      if (typeof v === 'string' && v) return v;
+      if (v != null && typeof v === 'object') return JSON.stringify(v);
+    } catch (_) {}
   }
-  return Promise.resolve('');
+  if (res.body && typeof res.body === 'object' && typeof res.body.getReader !== 'function') {
+    try {
+      const s = JSON.stringify(res.body);
+      if (s && s !== '{}') return s;
+    } catch (_) {}
+  }
+  return '';
 }
 
 async function httpGet(url, customHeaders = {}) {

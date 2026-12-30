@@ -47,21 +47,38 @@ function upgradeThumb(url) {
   return makeAbsolute(url, BASE_URL).replace(/-\d+x\d+(\.[a-z0-9]+(?:\?.*)?)$/i, '$1');
 }
 
-function readResponseBody(res) {
-  if (!res) return Promise.resolve('');
-  if (typeof res === 'string') return Promise.resolve(res);
-  if (typeof res.body === 'string' && res.body) return Promise.resolve(res.body);
-  if (typeof res.response === 'string' && res.response) return Promise.resolve(res.response);
+async function readResponseBody(res) {
+  if (!res) return '';
+  if (typeof res === 'string') return res;
+  if (typeof res.body === 'string' && res.body) return res.body;
+  if (typeof res.response === 'string' && res.response) return res.response;
+  if (typeof res.data === 'string' && res.data) return res.data;
+  if (res.data != null && typeof res.data === 'object' && typeof res.data.getReader !== 'function') {
+    try {
+      const s = JSON.stringify(res.data);
+      if (s && s !== '{}') return s;
+    } catch (_) {}
+  }
   if (typeof res.text === 'function') {
-    return res.text().then(t => (typeof t === 'string' ? t : '')).catch(() => '');
+    try {
+      const t = await res.text();
+      if (typeof t === 'string' && t) return t;
+    } catch (_) {}
   }
   if (res.json != null) {
-    if (typeof res.json === 'function') {
-      return res.json().then(v => (typeof v === 'string' ? v : JSON.stringify(v))).catch(() => '');
-    }
-    try { return Promise.resolve(typeof res.json === 'string' ? res.json : JSON.stringify(res.json)); } catch (_) {}
+    try {
+      const v = typeof res.json === 'function' ? await res.json() : res.json;
+      if (typeof v === 'string' && v) return v;
+      if (v != null && typeof v === 'object') return JSON.stringify(v);
+    } catch (_) {}
   }
-  return Promise.resolve('');
+  if (res.body && typeof res.body === 'object' && typeof res.body.getReader !== 'function') {
+    try {
+      const s = JSON.stringify(res.body);
+      if (s && s !== '{}') return s;
+    } catch (_) {}
+  }
+  return '';
 }
 
 async function httpGet(url, customHeaders = {}) {
@@ -514,7 +531,9 @@ async function extractStreamUrl(episode, lang) {
     const nonce = nonceMatch[1];
     const postId = postIdMatch[1];
 
-    // Collect available source buttons
+    const want = String(lang || 'sub').toLowerCase() === 'dub' ? 'dub' : 'sub';
+
+    // Collect available source buttons and sort by requested language preference
     const buttons = [];
     const btnRegex = /<button[^>]*data-player-name=["']([^"']+)["'][^>]*data-part-key=["']([^"']*)["'][^>]*>/gi;
     let bm;
@@ -524,6 +543,20 @@ async function extractStreamUrl(episode, lang) {
     if (buttons.length === 0) {
       buttons.push({ name: 'SetPlay', partKey: '' });
     }
+    buttons.sort((a, b) => {
+      const ak = a.partKey.toLowerCase();
+      const bk = b.partKey.toLowerCase();
+      const prefKey = want === 'dub' ? 'dublaj' : 'altyazi';
+      const aMatch = ak.indexOf(prefKey) !== -1 ? 0 : 1;
+      const bMatch = bk.indexOf(prefKey) !== -1 ? 0 : 1;
+      return aMatch - bMatch;
+    });
+
+    const iosHeaders = {
+      'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1'
+    };
+    const resolvedList = [];
+    let lastReason = '';
 
     for (const btn of buttons) {
       const body = `action=get_video_url&nonce=${encodeURIComponent(nonce)}&post_id=${postId}&player_name=${encodeURIComponent(btn.name)}&part_key=${encodeURIComponent(btn.partKey)}`;
@@ -531,105 +564,142 @@ async function extractStreamUrl(episode, lang) {
         'Origin': BASE_URL,
         'Referer': pageUrl
       });
-      if (!ajaxText) continue;
+      if (!ajaxText) { lastReason = 'empty ajax response'; continue; }
 
       let parsed;
-      try { parsed = JSON.parse(ajaxText); } catch (_) { continue; }
-      const streamObj = parsed && parsed.data && parsed.data.stream;
-      const bridgeUrl = streamObj && streamObj.url ? makeAbsolute(streamObj.url, BASE_URL) : '';
-      if (!bridgeUrl) continue;
+      try {
+        parsed = typeof ajaxText === 'string' ? JSON.parse(ajaxText) : ajaxText;
+      } catch (_) {
+        lastReason = 'invalid ajax json';
+        continue;
+      }
+
+      // Unwrap possible nested shapes returned by iOS fetchv2 bridges
+      const streamObj = (parsed && parsed.data && parsed.data.stream)
+        || (parsed && parsed.body && parsed.body.data && parsed.body.data.stream)
+        || (parsed && parsed.json && parsed.json.data && parsed.json.data.stream)
+        || (parsed && parsed.stream)
+        || null;
+      const rawBridgeUrl = streamObj && streamObj.url ? String(streamObj.url).replace(/\\\//g, '/') : '';
+      const bridgeUrl = rawBridgeUrl ? makeAbsolute(rawBridgeUrl, BASE_URL) : '';
+      if (!bridgeUrl) { lastReason = 'missing bridge url'; continue; }
 
       // Load SetPlay bridge with &nb2=1 to get the direct HLS manifest & WebVTT subtitles
       const nbUrl = bridgeUrl.indexOf('nb2=1') !== -1 ? bridgeUrl : `${bridgeUrl}${bridgeUrl.indexOf('?') !== -1 ? '&' : '?'}nb2=1`;
       const bridgeOrigin = getOrigin(bridgeUrl);
       const bridgeBase = bridgeUrl.replace(/\/[^\/?#]*(\?.*)?$/, '/');
-      const nbHtml = await httpGet(nbUrl, { 'Referer': BASE_URL + '/' });
-      if (!nbHtml) continue;
+      const nbHtml = await httpGet(nbUrl, { 'Referer': BASE_URL + '/', ...iosHeaders });
+      if (!nbHtml) { lastReason = 'empty setplay bridge'; continue; }
 
       const srcMatch = nbHtml.match(/src:\s*["'](manifest\.php\?[^"']+)["']/i)
         || nbHtml.match(/src:\s*["'](https?:\/\/[^"']+\.m3u8[^"']*)["']/i);
-      if (!srcMatch || !srcMatch[1]) continue;
+      if (!srcMatch || !srcMatch[1]) { lastReason = 'manifest missing in bridge'; continue; }
 
       const hlsUrl = srcMatch[1].indexOf('http') === 0 ? srcMatch[1] : `${bridgeBase}${srcMatch[1]}`;
+      const partLower = String(btn.partKey || '').toLowerCase();
+      const isDub = partLower.indexOf('dublaj') !== -1;
+      const isSub = partLower.indexOf('altyazi') !== -1;
+      const serverLabel = isDub
+        ? 'SetPlay · 1080p HLS (Türkçe Dublaj)'
+        : (isSub ? 'SetPlay · 1080p HLS (Altyazılı)' : 'SetPlay · 1080p HLS (TR Dub / EN Original)');
 
-      // Parse & inline WebVTT subtitles (skip thumbnail sprites, cap size safely for iOS JSON bridge)
+      // Only inline subtitles for the primary (first) resolved stream
       const subtitles = [];
-      const seenSubs = new Set();
-      const subsJsonMatch = nbHtml.match(/subtitles:\s*(\[[\s\S]*?\])\s*,/);
-      if (subsJsonMatch) {
-        try {
-          const rawSubs = JSON.parse(subsJsonMatch[1]);
-          let totalBytes = 0;
-          for (const s of rawSubs) {
-            if (!s || !s.file || s.kind === 'thumbnails') continue;
-            const subUrl = String(s.file);
-            const dedupKey = `${s.lang || ''}:${s.forced ? '1' : '0'}`;
-            if (seenSubs.has(dedupKey)) continue;
-            seenSubs.add(dedupKey);
+      if (resolvedList.length === 0) {
+        const seenSubs = new Set();
+        const subsJsonMatch = nbHtml.match(/subtitles:\s*(\[[\s\S]*?\])\s*,/);
+        if (subsJsonMatch) {
+          try {
+            const rawSubs = JSON.parse(subsJsonMatch[1]);
+            let totalBytes = 0;
+            for (const s of rawSubs) {
+              if (!s || !s.file || s.kind === 'thumbnails') continue;
+              const subUrl = String(s.file);
+              const dedupKey = `${s.lang || ''}:${s.forced ? '1' : '0'}`;
+              if (seenSubs.has(dedupKey)) continue;
+              seenSubs.add(dedupKey);
 
-            const isTr = String(s.lang || '').toLowerCase().indexOf('tur') === 0;
-            const label = s.forced
-              ? `${s.label || 'Türkçe'} (Forced)`
-              : (s.label || (isTr ? 'Türkçe' : 'English'));
+              const isTr = String(s.lang || '').toLowerCase().indexOf('tur') === 0;
+              const label = s.forced
+                ? `${s.label || 'Türkçe'} (Forced)`
+                : (s.label || (isTr ? 'Türkçe' : 'English'));
 
-            let content = '';
-            if (totalBytes < 450000) {
-              try {
-                const rawVtt = await httpGet(subUrl, { 'Referer': bridgeOrigin + '/' });
-                if (rawVtt && rawVtt.indexOf('-->') !== -1) {
-                  let cleaned = String(rawVtt).replace(/^\uFEFF/, '').trim();
-                  if (cleaned.indexOf('WEBVTT') !== 0) cleaned = 'WEBVTT\n\n' + cleaned;
-                  if (cleaned.length <= 220000) {
-                    content = cleaned;
-                    totalBytes += cleaned.length;
+              let content = '';
+              if (totalBytes < 450000) {
+                try {
+                  const rawVtt = await httpGet(subUrl, { 'Referer': bridgeOrigin + '/' });
+                  if (rawVtt && rawVtt.indexOf('-->') !== -1) {
+                    let cleaned = String(rawVtt).replace(/^\uFEFF/, '').trim();
+                    if (cleaned.indexOf('WEBVTT') !== 0) cleaned = 'WEBVTT\n\n' + cleaned;
+                    if (cleaned.length <= 220000) {
+                      content = cleaned;
+                      totalBytes += cleaned.length;
+                    }
                   }
-                }
-              } catch (_) {}
-            }
-
-            subtitles.push({
-              id: subUrl,
-              url: subUrl,
-              file: subUrl,
-              label: label,
-              language: isTr ? 'tr' : 'en',
-              lang: isTr ? 'tr' : 'en',
-              kind: 'captions',
-              default: isTr && !s.forced,
-              content: content || undefined,
-              format: 'vtt',
-              headers: {
-                'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
-                'Referer': bridgeOrigin + '/'
+                } catch (_) {}
               }
-            });
-          }
-        } catch (_) {}
+
+              subtitles.push({
+                id: subUrl,
+                url: subUrl,
+                file: subUrl,
+                label: label,
+                language: isTr ? 'tr' : 'en',
+                lang: isTr ? 'tr' : 'en',
+                kind: 'captions',
+                default: isTr && !s.forced,
+                content: content || undefined,
+                format: 'vtt',
+                headers: {
+                  'User-Agent': iosHeaders['User-Agent'],
+                  'Referer': bridgeOrigin + '/'
+                }
+              });
+            }
+          } catch (_) {}
+        }
       }
 
       const headers = {
-        'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
+        'User-Agent': iosHeaders['User-Agent'],
         'Referer': bridgeOrigin + '/'
       };
 
+      resolvedList.push({
+        hlsUrl,
+        headers,
+        subtitles,
+        lang: isDub ? 'dub' : (isSub ? 'sub' : want),
+        name: isDub ? 'SetPlay (Dublaj)' : (isSub ? 'SetPlay (Altyazılı)' : 'SetPlay (Dual Audio)'),
+        label: serverLabel
+      });
+    }
+
+    if (resolvedList.length > 0) {
+      const primary = resolvedList[0];
       return {
-        url: hlsUrl,
-        streamUrl: hlsUrl,
+        url: primary.hlsUrl,
+        streamUrl: primary.hlsUrl,
         streamType: 'hls',
         format: 'hls',
+        lang: primary.lang,
         quality: '1080p',
         defaultQuality: '1080p',
-        headers: headers,
-        streams: ['Dual Audio 1080p HLS', hlsUrl],
-        servers: [{
-          name: 'SetPlay (Dual Audio)',
-          label: 'SetPlay · 1080p HLS (TR Dub / EN Original)',
-          url: hlsUrl,
+        headers: primary.headers,
+        streams: resolvedList.reduce((acc, r) => {
+          acc.push(r.label, r.hlsUrl);
+          return acc;
+        }, []),
+        servers: resolvedList.map(r => ({
+          name: r.name,
+          label: r.label,
+          url: r.hlsUrl,
           streamType: 'hls',
+          lang: r.lang,
           quality: '1080p',
-          headers: headers
-        }],
-        subtitles: subtitles
+          headers: r.headers
+        })),
+        subtitles: primary.subtitles
       };
     }
 
@@ -638,7 +708,7 @@ async function extractStreamUrl(episode, lang) {
       streams: [],
       servers: [],
       subtitles: [],
-      error: { message: 'SetFilmizle: Oynatılabilir kaynak bulunamadı.' }
+      error: { message: `SetFilmizle: Oynatılabilir kaynak bulunamadı (${lastReason || 'unknown'}).` }
     };
   } catch (err) {
     return {
