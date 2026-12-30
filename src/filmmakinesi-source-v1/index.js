@@ -415,6 +415,30 @@ function parseCards(html) {
   return items;
 }
 
+const TITLE_ALIASES = {
+  'pulp fiction': 'ucuz roman',
+  'the shawshank redemption': 'esaretin bedeli',
+  'shawshank redemption': 'esaretin bedeli',
+  'the godfather': 'baba',
+  'godfather': 'baba',
+  'the dark knight': 'kara şövalye',
+  'dark knight': 'kara şövalye',
+  'fight club': 'dövüş kulübü',
+  'inception': 'başlangıç',
+  'interstellar': 'yıldızlararası',
+  'goodfellas': 'sıkı dostlar',
+  'se7en': 'yedi',
+  'seven': 'yedi',
+  'saving private ryan': 'er ryan',
+  'the green mile': 'yeşil yol',
+  'green mile': 'yeşil yol',
+  'spirited away': 'ruhların kaçışı',
+  'the silence of the lambs': 'kuzuların sessizliği',
+  'schindler\'s list': 'schindler\'in listesi',
+  'the departed': 'köstebek',
+  'the prestige': 'prestij'
+};
+
 /**
  * Search results handler
  */
@@ -423,13 +447,36 @@ async function searchResults(query) {
   const q = query.trim();
 
   try {
-    const searchUrl = `${BASE_URL}/arama/?s=${encodeURIComponent(q)}`;
-    const [html, queryMetas] = await Promise.all([
-      httpGet(searchUrl, { Referer: BASE_URL + '/' }),
-      fetchCinemetaMetas(q)
+    const qLower = q.toLowerCase();
+    const alias = TITLE_ALIASES[qLower] || '';
+    const terms = alias ? [q, alias] : [q];
+
+    const [queryMetas, ...htmlList] = await Promise.all([
+      fetchCinemetaMetas(q),
+      ...terms.map(t => httpGet(`${BASE_URL}/arama/?s=${encodeURIComponent(t)}`, { Referer: BASE_URL + '/' }).catch(() => ''))
     ]);
 
-    const results = parseCards(html);
+    const seen = new Set();
+    const results = [];
+    for (const html of htmlList) {
+      for (const item of parseCards(html)) {
+        if (!item.id || seen.has(item.id)) continue;
+        seen.add(item.id);
+        results.push(item);
+      }
+    }
+
+    // Fallback: also try standard /?s= endpoint if /arama/?s= returned nothing
+    if (results.length === 0) {
+      for (const t of terms) {
+        const fbHtml = await httpGet(`${BASE_URL}/?s=${encodeURIComponent(t)}`, { Referer: BASE_URL + '/' }).catch(() => '');
+        for (const item of parseCards(fbHtml)) {
+          if (!item.id || seen.has(item.id)) continue;
+          seen.add(item.id);
+          results.push(item);
+        }
+      }
+    }
 
     // Concurrently enrich all search results with unblocked posters
     await Promise.all(results.map(async (item) => {
@@ -443,10 +490,12 @@ async function searchResults(query) {
       }
     }));
 
-    const qLower = q.toLowerCase();
+    const aliasLower = alias.toLowerCase();
     results.sort((a, b) => {
-      const aExact = a.title.toLowerCase() === qLower ? 2 : (a.title.toLowerCase().includes(qLower) ? 1 : 0);
-      const bExact = b.title.toLowerCase() === qLower ? 2 : (b.title.toLowerCase().includes(qLower) ? 1 : 0);
+      const at = a.title.toLowerCase();
+      const bt = b.title.toLowerCase();
+      const aExact = (at === qLower || (aliasLower && at === aliasLower)) ? 2 : ((at.includes(qLower) || (aliasLower && at.includes(aliasLower))) ? 1 : 0);
+      const bExact = (bt === qLower || (aliasLower && bt === aliasLower)) ? 2 : ((bt.includes(qLower) || (aliasLower && bt.includes(aliasLower))) ? 1 : 0);
       return bExact - aExact;
     });
 
