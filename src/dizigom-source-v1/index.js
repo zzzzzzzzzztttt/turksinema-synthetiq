@@ -1,6 +1,6 @@
 /**
  * Dizigom Source Module - Synthetiq Player
- * Target: Dizigom (https://dizigom3.top)
+ * Target: Dizigom / DiziBox (https://ddizibox2.live)
  * Contract Version 3 | contentType: video
  * Features:
  *   - Comprehensive catalog search (/ara?q= + /ara/oneri) for Movies, TV Series & Asian Dramas
@@ -9,7 +9,7 @@
  *   - Native HLS stream extraction with inlined WebVTT subtitles
  */
 
-const BASE_URL = 'https://dizigom3.top';
+const BASE_URL = 'https://ddizibox2.live';
 
 function cleanText(text) {
   if (!text) return '';
@@ -391,7 +391,12 @@ async function extractStreamUrl(pageUrl, lang) {
 
     // Find data-pv
     const pvMatch = html.match(/data-pv=["']([^"']+)["']/i);
-    if (!pvMatch) throw new Error('data-pv not found on page');
+    if (!pvMatch) {
+      if (html.includes('data-player-type="none"')) {
+        throw new Error('Video kaynağı henüz eklenmemiş.');
+      }
+      throw new Error('data-pv not found on page');
+    }
     const slug = pvMatch[1];
 
     // Find base domain for pilavyer from script src

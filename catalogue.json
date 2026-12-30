@@ -19,9 +19,9 @@
       "releaseTrack": "stable",
       "file": "modules/hdfilmcehennemi2-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/hdfilmcehennemi2-source-v1.zip",
-      "sha256": "2fbf2e214fc776d22531133b493dd8c030f9d69500565437a1b890cb065e0f14",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "a77b8036d4a281001c0c54b515e9d0bf4b38b157d8480fa1e60c50bc5f631d85",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Movies & TV",
         "purpose": "Movies & Series with Dedicated Original Audio (Altyazılı) and Turkish Dub Streams via VIP & VidMoly",
@@ -49,14 +49,14 @@
       "moduleIdentity": "SP-VID-993-ASYD",
       "moduleIdentityNumber": 993,
       "contentType": "video",
-      "version": "1.0.3",
-      "moduleVersion": "1.0.3",
+      "version": "1.0.4",
+      "moduleVersion": "1.0.4",
       "releaseTrack": "stable",
       "file": "modules/asyadizi-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/asyadizi-source-v1.zip",
-      "sha256": "0b5836737ed50eba45fd6562d53c15fd4b0e871c1f1e228468663467e1022de1",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "cacf7431641e009e939c3bc2f4c95d522d643276a42e8f2c43b8c21f329535d5",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Asian Dramas",
         "purpose": "Korean, Chinese & Asian Dramas with High-Speed HLS & Direct MP4 Playback (AsyaDizi)",
@@ -69,6 +69,7 @@
         "iconUrl": "https://www.google.com/s2/favicons?domain=asyadizi.com&sz=128"
       },
       "changelog": [
+        "1.0.4: Add standard description/poster/image/coverUrl fields to extractDetails and VidMoly JS redirect fallback in resolveVidMoly.",
         "1.0.3: Multi-query discovery combining homepage and catalog, stripping thumbnail prefixes for full-res posters, and fixing single-item shelf void.",
         "1.0.2: Vibrant multi-shelf Home tab with Hero carousel, Top 10 Asian Dramas, and trending K-Drama shelves.",
         "1.0.1: Prioritize direct 1080p/720p MP4 streams over HLS for OK.ru to prevent iOS AVPlayer CoreMedia 400 and local proxy 502 errors, broaden episode link pattern matching, and add Under the Queen's Umbrella search alias.",
@@ -86,9 +87,9 @@
       "releaseTrack": "stable",
       "file": "modules/korediziizle-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/korediziizle-source-v1.zip",
-      "sha256": "6fa41b1f9df8b7047d7550efa26cb8f88f9c1c3a50a86545c5735dc9650af4da",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "1c9b401bb683ab2f7d1982eb6cde99d340bafdc0090d1498d7ed179f4d50ce5f",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Asian Dramas",
         "purpose": "Korean, Chinese & Asian Dramas & Movies with High-Speed Ok.ru, VkVideo & Vidmoly Streams",
@@ -110,14 +111,14 @@
       "moduleIdentity": "SP-VID-995-JETF",
       "moduleIdentityNumber": 995,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "releaseTrack": "stable",
       "file": "modules/jetfilmizle-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/jetfilmizle-source-v1.zip",
-      "sha256": "4d6c822cfd3c9f094ab26793177550705b642182dd97dd81a645da461551c9fa",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "c4f7a0766246235f7f340083fb3719d97174d8877901e103a47d5e0b390cf4cb",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Movies & TV",
         "purpose": "Movies & Series with Direct MP4 & Adaptive HLS Streams (JetFilmizle)",
@@ -127,9 +128,10 @@
           "sub",
           "dub"
         ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=jetfilmizle.app&sz=128"
+        "iconUrl": "https://www.google.com/s2/favicons?domain=jetfilmizle.uk&sz=128"
       },
       "changelog": [
+        "1.0.3: Update domain to jetfilmizle.uk, add required Origin header for /jetplayer POST requests, and normalize poster/image/description fields.",
         "1.0.2: Vibrant multi-shelf Home tab with Hero carousel, Top 10 movies, and fresh cinema shelves.",
         "1.0.1: Fix iOS fetchv2 response unwrapping, remove URLSearchParams dependency for JavaScriptCore, and ensure valid JSON stream object return on playback errors.",
         "1.0.0: Dedicated JetFilmizle module with direct MP4 (Gold) and adaptive HLS (VIP/Apollo/Titan) playback."
@@ -146,9 +148,9 @@
       "releaseTrack": "stable",
       "file": "modules/dizci-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizci-source-v1.zip",
-      "sha256": "d3a5d9a4c91a94d1c09ef3cbfccd572b98cfce4bc62a2b689bb80c645fac2bbd",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "4120438a70b57bfce0b41117646fbe3c363713cfdb2e15b310f125ad7f762500",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Movies & TV",
         "purpose": "Western Movies & Series with Dedicated English Audio (Altyazılı) and Turkish Dub Streams",
@@ -175,14 +177,14 @@
       "moduleIdentity": "SP-VID-998-DZYU",
       "moduleIdentityNumber": 998,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "releaseTrack": "stable",
       "file": "modules/diziyou-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/diziyou-source-v1.zip",
-      "sha256": "12df5c6eaf71cc8dc69fc7ea2538019cc7c9415dd0fddd13ab09426b07ed3d4f",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "d142a2a34f5e85a26bb024f0b4760ebb2d64c87840cd2e3cd40d7ab159c90cb4",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Movies & TV",
         "purpose": "Popular Foreign TV Series with Clean English Audio and Hardcoded Turkish Subtitles",
@@ -192,9 +194,10 @@
           "sub",
           "dub"
         ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=diziyou.one&sz=128"
+        "iconUrl": "https://www.google.com/s2/favicons?domain=diziyou.love&sz=128"
       },
       "changelog": [
+        "1.0.3: Update domain to www.diziyou.love and storage.diziyou.love to restore Home, search, episodes, HLS playback, and subtitles.",
         "1.0.2: Parsed .listepisodes with lazy-loaded data-src extraction, providing clean series titles and full WebP backdrops across Hero and Top 10.",
         "1.0.1: Vibrant multi-shelf Home tab with Hero carousel, Top 10 series, and latest episode shelves.",
         "1.0.0: Dedicated Diziyou module with direct adaptive HLS streams in original English audio with Turkish subtitles."
@@ -206,14 +209,14 @@
       "moduleIdentity": "SP-VID-991-DZMM",
       "moduleIdentityNumber": 991,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "releaseTrack": "stable",
       "file": "modules/dizimom-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizimom-source-v1.zip",
-      "sha256": "cdec83a926a1f42e066ff3b1eb44c5205ff8db6de12164492f38b444f66bb7cc",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "58c0f61a7bc02733b7df8c003aff32be194227052539f2f53a82fa67b8ef15d8",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Movies & TV",
         "purpose": "Turkish Movies & Series with Dual Audio (TR Dub / EN Sub)",
@@ -223,9 +226,10 @@
           "sub",
           "dub"
         ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.net&sz=128"
+        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.biz&sz=128"
       },
       "changelog": [
+        "1.0.3: Update domain directly to ddizimom.biz to avoid 301 redirect hops from ddizimom.net.",
         "1.0.2: Fixed duplicate declaration, ordered sections correctly to isolate Top 10 series, and strictly validated non-empty cover art for all shelves.",
         "1.0.1: Vibrant multi-shelf Home tab with Hero carousel, Top 10 rankings, and trend series/movie shelves.",
         "1.0.0: Dedicated DiziMom module with native iOS AVPlayer multi-audio HLS track switching."
@@ -237,14 +241,14 @@
       "moduleIdentity": "SP-VID-989-DZGM",
       "moduleIdentityNumber": 989,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "releaseTrack": "stable",
       "file": "modules/dizigom-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizigom-source-v1.zip",
-      "sha256": "53b1dd246e966b4428e0df07e276aa6013f4feb84eae290dbb87b317bb396854",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "9f04108d41f9436a0a8f7ad3e9d93af46d3234f336941c7f0f9962ea9fd9dff8",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Movies & TV",
         "purpose": "Turkish & Global Series, Asian Dramas & Movies with Dual Audio & Inlined WebVTT Subtitles",
@@ -254,9 +258,10 @@
           "sub",
           "dub"
         ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=dizigom3.top&sz=128"
+        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizibox2.live&sz=128"
       },
       "changelog": [
+        "1.0.3: Update domain to ddizibox2.live (redirect target of dizigom3.top) and show a clear error when a title has no video uploaded yet.",
         "1.0.2: Upgraded card parser to match authentic poster articles rather than action buttons, binding TMDB backdrops and high-res posters.",
         "1.0.1: Vibrant multi-shelf Home tab with Hero carousel, Top 10 rankings, and trending foreign series shelves.",
         "1.0.0: Dedicated Dizigom module with switchable Dub/Sub dual audio and inlined WebVTT subtitles."
@@ -273,9 +278,9 @@
       "releaseTrack": "stable",
       "file": "modules/animeniz-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/animeniz-source-v1.zip",
-      "sha256": "70ae26396e277dad1d397131c61f9e23f36a40c581a5669ec30b944f02194dff",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "93369691eef6a2346daf519aea15f349efd29a6f7c58f27ba0a23ca4167c278f",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Anime",
         "purpose": "Turkish Subbed Anime with Direct 1080p MP4 Streams (No P2P / Turnstile)",
@@ -299,14 +304,14 @@
       "moduleIdentity": "SP-VID-994-ANML",
       "moduleIdentityNumber": 994,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "releaseTrack": "stable",
       "file": "modules/animland-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/animland-source-v1.zip",
-      "sha256": "f7846f3b4497f74406331621f3392cc8bd871e2cc45d1d7bbf224dc852d007b4",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "84b73e2ba7011614f6488235d94885a8a7c10603d2ac94a759bc11ff315aeb59",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Anime",
         "purpose": "Turkish Subbed Anime with Sibnet Direct MP4 & GDrive Streams",
@@ -319,6 +324,7 @@
         "iconUrl": "https://www.google.com/s2/favicons?domain=animland.net&sz=128"
       },
       "changelog": [
+        "1.0.3: Return a single playable entry from extractEpisodes() for movie items (when seasons is empty).",
         "1.0.2: Fixed duplicate declaration, integrated /page/top API for authentic Top 10 Anime rankings, and bound HD backdrops to prevent black hero boxes.",
         "1.0.1: Vibrant multi-shelf Home tab with Hero carousel, Top 10 rankings, and new releases.",
         "1.0.0: Dedicated Animland module with Sibnet direct progressive MP4 streams."
@@ -330,14 +336,14 @@
       "moduleIdentity": "SP-VID-992-ANZM",
       "moduleIdentityNumber": 992,
       "contentType": "video",
-      "version": "1.0.5",
-      "moduleVersion": "1.0.5",
+      "version": "1.0.6",
+      "moduleVersion": "1.0.6",
       "releaseTrack": "stable",
       "file": "modules/anizm-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/anizm-source-v1.zip",
-      "sha256": "ffe088f0b3a494a4ebd8cb6bdae11fad03f90dde2b16d7c69ae4c3b1e08ef426",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "41db6c76e496f51295b165e1570aefe2141c50e2a31c04e1b005fbcf9aec59b9",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Anime",
         "purpose": "Turkish Subbed Anime with Hardcoded Fansub Subtitles in 1080p MP4",
@@ -350,6 +356,7 @@
         "iconUrl": "https://www.google.com/s2/favicons?domain=anizm.net&sz=128"
       },
       "changelog": [
+        "1.0.6: Fix Home Hero carousel links to point to the anime detail page instead of /kategoriler/ links.",
         "1.0.5: Redesigned parser targeting .v3-hero-slide and .v3-episode-card, delivering full-resolution posters, backdrops, and populated episode shelves.",
         "1.0.4: Vibrant multi-shelf Home tab with Hero carousel, Top 10 anime, and latest episode shelves.",
         "1.0.3: Fix search query parsing and add title aliases.",
@@ -369,9 +376,9 @@
       "releaseTrack": "stable",
       "file": "modules/filmmakinesi-source-v1.zip",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/filmmakinesi-source-v1.zip",
-      "sha256": "f7ed0383813e1df07a37a8054bbf9d6131abc6f7c8399e8ee3fadedd905ec0a3",
-      "publishedAt": "2026-10-29T21:17:00.029Z",
-      "publishedAtMs": 1793308620029,
+      "sha256": "efd1f9b0785b4372cab18124f2c355a3b0a7b838a79646eb59638a941a85c5bc",
+      "publishedAt": "2026-12-30T08:43:35.412Z",
+      "publishedAtMs": 1798620215413,
       "presentation": {
         "category": "Movies & TV",
         "purpose": "1080p Full HD Movies & Series with Switchable Original Audio (Altyazılı) and Turkish Dub (Dublaj) via Rapid & CloseLoad",

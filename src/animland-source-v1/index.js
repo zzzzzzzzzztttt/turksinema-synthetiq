@@ -308,6 +308,19 @@ async function extractEpisodes(url) {
       });
     }
 
+    if (episodes.length === 0) {
+      const epUrl = `${BASE_URL}/watch/${id}?season=1&episode=1`;
+      const isMovie = String(data.type || '').toLowerCase() === 'movie';
+      episodes.push({
+        id: epUrl,
+        title: isMovie ? cleanText(data.name || data.name_tr || 'Film') : 'Bölüm 1',
+        url: epUrl,
+        href: epUrl,
+        season: 1,
+        episode: 1
+      });
+    }
+
     return episodes;
   } catch (err) {
     return [

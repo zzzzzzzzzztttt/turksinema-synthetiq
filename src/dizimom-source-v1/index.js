@@ -1,6 +1,6 @@
 /**
  * DiziMom Video Source Module - Synthetiq Player
- * Target: DiziMom (https://ddizimom.net)
+ * Target: DiziMom (https://ddizimom.biz)
  * Contract Version 3 | contentType: video
  * Features:
  *   - TV Series & Movies
@@ -8,7 +8,7 @@
  *   - Exactly ONE stream object returned to prevent audio selector collisions
  */
 
-const BASE_URL = 'https://ddizimom.net';
+const BASE_URL = 'https://ddizimom.biz';
 
 function makeAbsolute(path, base) {
   if (!path) return '';

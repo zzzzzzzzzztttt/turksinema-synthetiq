@@ -4,8 +4,8 @@
   "contentType": "video",
   "language": "tr",
   "contractVersion": 3,
-  "moduleVersion": "1.0.2",
-  "version": "1.0.2",
+  "moduleVersion": "1.0.3",
+  "version": "1.0.3",
   "moduleFamilyId": "dizimom_source_v1",
   "moduleIdentity": "SP-VID-991-DZMM",
   "moduleIdentityNumber": 991,
@@ -19,12 +19,12 @@
       "sub",
       "dub"
     ],
-    "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.net&sz=128"
+    "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.biz&sz=128"
   },
   "config": {
     "language": "Turkish",
     "contentLanguage": "tr",
-    "baseUrl": "https://ddizimom.net",
+    "baseUrl": "https://ddizimom.biz",
     "presentation": {
       "category": "Movies & TV",
       "purpose": "Turkish Movies & Series with Dual Audio (TR Dub / EN Sub)",
@@ -34,7 +34,7 @@
         "sub",
         "dub"
       ],
-      "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.net&sz=128"
+      "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.biz&sz=128"
     },
     "runtime": {
       "entry": "index.js",

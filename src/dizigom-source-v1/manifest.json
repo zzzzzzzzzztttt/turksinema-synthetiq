@@ -4,8 +4,8 @@
   "contentType": "video",
   "language": "tr",
   "contractVersion": 3,
-  "moduleVersion": "1.0.2",
-  "version": "1.0.2",
+  "moduleVersion": "1.0.3",
+  "version": "1.0.3",
   "moduleFamilyId": "dizigom_source_v1",
   "moduleIdentity": "SP-VID-989-DZGM",
   "moduleIdentityNumber": 989,
@@ -19,12 +19,12 @@
       "sub",
       "dub"
     ],
-    "iconUrl": "https://www.google.com/s2/favicons?domain=dizigom3.top&sz=128"
+    "iconUrl": "https://www.google.com/s2/favicons?domain=ddizibox2.live&sz=128"
   },
   "config": {
     "language": "Turkish",
     "contentLanguage": "tr",
-    "baseUrl": "https://dizigom3.top",
+    "baseUrl": "https://ddizibox2.live",
     "presentation": {
       "category": "Movies & TV",
       "purpose": "Turkish & Global Series, Asian Dramas & Movies with Dual Audio & Inlined WebVTT Subtitles",
@@ -34,7 +34,7 @@
         "sub",
         "dub"
       ],
-      "iconUrl": "https://www.google.com/s2/favicons?domain=dizigom3.top&sz=128"
+      "iconUrl": "https://www.google.com/s2/favicons?domain=ddizibox2.live&sz=128"
     },
     "runtime": {
       "entry": "index.js",

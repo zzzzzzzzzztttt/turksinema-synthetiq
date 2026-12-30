@@ -3,14 +3,14 @@
   "repositoryId": "turksinema-synthetiq",
   "name": "TurkSinema Synthetiq Repository",
   "enabled": true,
-  "publishedAtMs": 1793308620029,
+  "publishedAtMs": 1798620215413,
   "bundle": {
     "version": 20,
     "minAppVersion": "8.0.0",
     "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/bundles/turksinema-bundle.zip",
     "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/bundles/turksinema-bundle.zip",
-    "sha256": "512350e106c6da07abed4aca9dae6a856e71dbef2da3116acba424ec22aebd16",
-    "signature": "fuy8wBUYYVUfp6LXdO/D8gnoYLwjvWPipNkZKi57S4t+uGJvrDJBzrWrzKGPWlz6TMVv2/MbeFDVr482C1rUPA=="
+    "sha256": "18590c8f888ce2e24b297a061dac049ac2a4913d9e8d73f9422b0d6d8d707e8b",
+    "signature": "JCivu427sTOnubhqGN/SVN1tk4B7WV4yUfucMF1MhMLQSY9An/NyhYEiAWh7hSycSZ5JPgdZmrJY6fWIy5D6iA=="
   },
   "modules": [
     {
@@ -24,9 +24,9 @@
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/hdfilmcehennemi2-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/hdfilmcehennemi2-source-v1.zip",
-      "sha256": "2fbf2e214fc776d22531133b493dd8c030f9d69500565437a1b890cb065e0f14",
-      "signature": "wxOx3L2PhAjHFvj/GMynTkwI0f1DXShWC7sEhmq2eWbliIinxRAj9Q22b5NH1zeXO049lRrLzfMtuyxi3eC0sA==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "a77b8036d4a281001c0c54b515e9d0bf4b38b157d8480fa1e60c50bc5f631d85",
+      "signature": "wFaWqiON8aa0wLxpZoii1gVUK1PYokN7xhPPnLZ2KHZgjlfYYXQrJJNel5fbQndliXLTzO5uhzCMdaR3J1vAXA==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
         "1.0.6: Vibrant multi-shelf Home tab with Hero carousel, Top 10 rankings, and categorised movie rows.",
         "1.0.5: Prevent 2MB iOS JSON buffer truncation by deduplicating subtitle tracks, optimizing VTT inline budget, and removing redundant subtitles array from server entries.",
@@ -54,15 +54,16 @@
       "moduleIdentity": "SP-VID-993-ASYD",
       "moduleIdentityNumber": 993,
       "contentType": "video",
-      "version": "1.0.3",
-      "moduleVersion": "1.0.3",
+      "version": "1.0.4",
+      "moduleVersion": "1.0.4",
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/asyadizi-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/asyadizi-source-v1.zip",
-      "sha256": "0b5836737ed50eba45fd6562d53c15fd4b0e871c1f1e228468663467e1022de1",
-      "signature": "hkUsyocPDGxh+kJgIQYBzgY3JYTb0+2/wTMYkys+H/PctRVoG+Y0iGdKRmhQSTVckpCfPl0cgit4Lef0jXK4sA==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "cacf7431641e009e939c3bc2f4c95d522d643276a42e8f2c43b8c21f329535d5",
+      "signature": "uojo1oRkGY+XoOm4maq+QCz2RCigAYQg/v1NHfcpMFp+zQ4EdedmjkFVucEC8MIoVcCbKOmYhCflo1xlYOFDAw==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
+        "1.0.4: Add standard description/poster/image/coverUrl fields to extractDetails and VidMoly JS redirect fallback in resolveVidMoly.",
         "1.0.3: Multi-query discovery combining homepage and catalog, stripping thumbnail prefixes for full-res posters, and fixing single-item shelf void.",
         "1.0.2: Vibrant multi-shelf Home tab with Hero carousel, Top 10 Asian Dramas, and trending K-Drama shelves.",
         "1.0.1: Prioritize direct 1080p/720p MP4 streams over HLS for OK.ru to prevent iOS AVPlayer CoreMedia 400 and local proxy 502 errors, broaden episode link pattern matching, and add Under the Queen's Umbrella search alias.",
@@ -91,9 +92,9 @@
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/korediziizle-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/korediziizle-source-v1.zip",
-      "sha256": "6fa41b1f9df8b7047d7550efa26cb8f88f9c1c3a50a86545c5735dc9650af4da",
-      "signature": "bZWGgnOZ+2PsMBiFEYlXvUbCHwAOFERWZ6FfsYnUJYo2ABE9YhTnQCFn2UkEhOxlZ3TQw1wMJRvc/6EshN1xsg==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "1c9b401bb683ab2f7d1982eb6cde99d340bafdc0090d1498d7ed179f4d50ce5f",
+      "signature": "OBDlQrh/Wra1ZWA5CjAcf+WKX3DkKpiwFm9IqBwdg+TnSmN0kFN1JAP1A3PWYJ77HUpj3DsewwRHHLibtBs1eA==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
         "1.0.0: Initial release of KoreDiziizle module for Asian Dramas & Movies with Ok.ru (1080p MP4 & HLS), Vidmoly, and VK Video streams, instant autocomplete search, and multi-shelf Home discovery."
       ],
@@ -115,15 +116,16 @@
       "moduleIdentity": "SP-VID-995-JETF",
       "moduleIdentityNumber": 995,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/jetfilmizle-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/jetfilmizle-source-v1.zip",
-      "sha256": "4d6c822cfd3c9f094ab26793177550705b642182dd97dd81a645da461551c9fa",
-      "signature": "VzTs1mi1PMHLGu259o6kEECmIdgpabM5lvOBzhxc1LEZ1IhkRQHWU0Sp2AVG0wMD+h54BmR6vhiL1o/JU0fcNQ==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "c4f7a0766246235f7f340083fb3719d97174d8877901e103a47d5e0b390cf4cb",
+      "signature": "iGJq6K8PmJ16fvhnSLLVe7IcyWoJKP/gNP2OoJ++kahwIVfKVAmaET8Ew2DuI81Y5IHISY7CYn7Ozr+yq2LXJA==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
+        "1.0.3: Update domain to jetfilmizle.uk, add required Origin header for /jetplayer POST requests, and normalize poster/image/description fields.",
         "1.0.2: Vibrant multi-shelf Home tab with Hero carousel, Top 10 movies, and fresh cinema shelves.",
         "1.0.1: Fix iOS fetchv2 response unwrapping, remove URLSearchParams dependency for JavaScriptCore, and ensure valid JSON stream object return on playback errors.",
         "1.0.0: Dedicated JetFilmizle module with direct MP4 (Gold) and adaptive HLS (VIP/Apollo/Titan) playback."
@@ -137,7 +139,7 @@
           "sub",
           "dub"
         ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=jetfilmizle.app&sz=128"
+        "iconUrl": "https://www.google.com/s2/favicons?domain=jetfilmizle.uk&sz=128"
       }
     },
     {
@@ -151,9 +153,9 @@
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizci-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizci-source-v1.zip",
-      "sha256": "d3a5d9a4c91a94d1c09ef3cbfccd572b98cfce4bc62a2b689bb80c645fac2bbd",
-      "signature": "FB42VRbIOg/igvdW44hOSWhsBw6cBH5nNSeprazbNvO1xNpvv0X5UcMyL1zJ9ByVPcmDQ/tJWLpAG7e/ddmvOw==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "4120438a70b57bfce0b41117646fbe3c363713cfdb2e15b310f125ad7f762500",
+      "signature": "h085UcD3HFnUJ94Nz3vJg2K0hzY1iayy4eCV6jY7oDIxIjx4d0ekvKltaiIPmNVSSaXmd3pxuRTKAM/6LOCjUQ==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
         "1.0.5: Upgraded homepage card parser targeting <article> elements, resolving missing posters, broken thumbnails, and slug titles in Hero and Top 10 rows.",
         "1.0.4: Vibrant multi-shelf Home tab with Hero carousel, Top 10 rankings, and separated Series & Movies shelves.",
@@ -180,15 +182,16 @@
       "moduleIdentity": "SP-VID-998-DZYU",
       "moduleIdentityNumber": 998,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/diziyou-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/diziyou-source-v1.zip",
-      "sha256": "12df5c6eaf71cc8dc69fc7ea2538019cc7c9415dd0fddd13ab09426b07ed3d4f",
-      "signature": "yLR+6szHd4U5ARF86F+30fH2ohLGL5/kHTpK2+I3WUuUJmZwGULJjdxveVGhozrTLH6yFfkNMqVBlnGMZz/QOw==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "d142a2a34f5e85a26bb024f0b4760ebb2d64c87840cd2e3cd40d7ab159c90cb4",
+      "signature": "bIJi2IGWprknU9P9e5NINGFff02v6P/5xrprynUwBPfbi7tTKyKKaHidFo79tSlnbYNfVzkz3yoDNIfvuANlZA==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
+        "1.0.3: Update domain to www.diziyou.love and storage.diziyou.love to restore Home, search, episodes, HLS playback, and subtitles.",
         "1.0.2: Parsed .listepisodes with lazy-loaded data-src extraction, providing clean series titles and full WebP backdrops across Hero and Top 10.",
         "1.0.1: Vibrant multi-shelf Home tab with Hero carousel, Top 10 series, and latest episode shelves.",
         "1.0.0: Dedicated Diziyou module with direct adaptive HLS streams in original English audio with Turkish subtitles."
@@ -202,7 +205,7 @@
           "sub",
           "dub"
         ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=diziyou.one&sz=128"
+        "iconUrl": "https://www.google.com/s2/favicons?domain=diziyou.love&sz=128"
       }
     },
     {
@@ -211,15 +214,16 @@
       "moduleIdentity": "SP-VID-991-DZMM",
       "moduleIdentityNumber": 991,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizimom-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizimom-source-v1.zip",
-      "sha256": "cdec83a926a1f42e066ff3b1eb44c5205ff8db6de12164492f38b444f66bb7cc",
-      "signature": "CJ+37vavFIJWgawj2zEp1vD8+AvLrsSHlra0LABXSFMTF1AqpOviBTDDYJipaCfgfXuanEftQypwueoTBnnT/A==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "58c0f61a7bc02733b7df8c003aff32be194227052539f2f53a82fa67b8ef15d8",
+      "signature": "clDjmGbsCYa1rWckgrkPxBIusTSc6nrtIqyFx5zPKAnY0/HvX7gla2UyAwVxvMj79agSjEwFHQY/QYGgI4lq5Q==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
+        "1.0.3: Update domain directly to ddizimom.biz to avoid 301 redirect hops from ddizimom.net.",
         "1.0.2: Fixed duplicate declaration, ordered sections correctly to isolate Top 10 series, and strictly validated non-empty cover art for all shelves.",
         "1.0.1: Vibrant multi-shelf Home tab with Hero carousel, Top 10 rankings, and trend series/movie shelves.",
         "1.0.0: Dedicated DiziMom module with native iOS AVPlayer multi-audio HLS track switching."
@@ -233,7 +237,7 @@
           "sub",
           "dub"
         ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.net&sz=128"
+        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.biz&sz=128"
       }
     },
     {
@@ -242,15 +246,16 @@
       "moduleIdentity": "SP-VID-989-DZGM",
       "moduleIdentityNumber": 989,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizigom-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/dizigom-source-v1.zip",
-      "sha256": "53b1dd246e966b4428e0df07e276aa6013f4feb84eae290dbb87b317bb396854",
-      "signature": "4PLteokTIgeKlb/cnYCB5DUNGhSPJD33am8be7/wbJDs4xz0aSliO75Pgla3VHIjDCUbV5SwZHhE3b0Vk8tuRQ==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "9f04108d41f9436a0a8f7ad3e9d93af46d3234f336941c7f0f9962ea9fd9dff8",
+      "signature": "4seiHSP+pRbIoRULoCi1Qm9cv2mOWZr7x/DJQFIh1meQ0JpmISm7syClhtnyFPrdyBOe3Nwx2mEIvTT1OU7brw==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
+        "1.0.3: Update domain to ddizibox2.live (redirect target of dizigom3.top) and show a clear error when a title has no video uploaded yet.",
         "1.0.2: Upgraded card parser to match authentic poster articles rather than action buttons, binding TMDB backdrops and high-res posters.",
         "1.0.1: Vibrant multi-shelf Home tab with Hero carousel, Top 10 rankings, and trending foreign series shelves.",
         "1.0.0: Dedicated Dizigom module with switchable Dub/Sub dual audio and inlined WebVTT subtitles."
@@ -264,7 +269,7 @@
           "sub",
           "dub"
         ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=dizigom3.top&sz=128"
+        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizibox2.live&sz=128"
       }
     },
     {
@@ -278,9 +283,9 @@
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/animeniz-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/animeniz-source-v1.zip",
-      "sha256": "70ae26396e277dad1d397131c61f9e23f36a40c581a5669ec30b944f02194dff",
-      "signature": "FCdddbxSjhWvDcFoCY0xaIjQQy0ep3YPCd947n2xadaX9YhovO8GuRqNbk7wBcqzFSEFgshtW6ZFzXulxjNGHA==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "93369691eef6a2346daf519aea15f349efd29a6f7c58f27ba0a23ca4167c278f",
+      "signature": "Lr09YMqKo8i5L9MHCYHniS5gosJMXBBaPflRc5o8Bn50FOdHpPK7lz9jtlVKx6xRq/YH0h0qhdZ3uAtPv7BzVg==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
         "1.0.2: Vibrant multi-shelf Home discovery with Hero backdrop carousel, Top 10 anime, and categorized shelves for Action, Sci-Fi, Comedy, Drama, and Top Rated.",
         "1.0.1: Add multi-shelf discovery home feed.",
@@ -304,15 +309,16 @@
       "moduleIdentity": "SP-VID-994-ANML",
       "moduleIdentityNumber": 994,
       "contentType": "video",
-      "version": "1.0.2",
-      "moduleVersion": "1.0.2",
+      "version": "1.0.3",
+      "moduleVersion": "1.0.3",
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/animland-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/animland-source-v1.zip",
-      "sha256": "f7846f3b4497f74406331621f3392cc8bd871e2cc45d1d7bbf224dc852d007b4",
-      "signature": "GFC8XQWolGNXXq+gN1CDisDX5hRapIZ1Q9uocM/tP+R6f7sSvdGAOZZLQZE3/bykW+e4zXbg6GuuDeXsSp4eCA==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "84b73e2ba7011614f6488235d94885a8a7c10603d2ac94a759bc11ff315aeb59",
+      "signature": "PGfrqs7kdGuBi5smW8bSFTrJSL4qO1XMtuFs+/SQ0NYRKxkYCfUK5u2KEDScMJKao6nMLbzGcERXZ3pcpCFJwA==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
+        "1.0.3: Return a single playable entry from extractEpisodes() for movie items (when seasons is empty).",
         "1.0.2: Fixed duplicate declaration, integrated /page/top API for authentic Top 10 Anime rankings, and bound HD backdrops to prevent black hero boxes.",
         "1.0.1: Vibrant multi-shelf Home tab with Hero carousel, Top 10 rankings, and new releases.",
         "1.0.0: Dedicated Animland module with Sibnet direct progressive MP4 streams."
@@ -335,15 +341,16 @@
       "moduleIdentity": "SP-VID-992-ANZM",
       "moduleIdentityNumber": 992,
       "contentType": "video",
-      "version": "1.0.5",
-      "moduleVersion": "1.0.5",
+      "version": "1.0.6",
+      "moduleVersion": "1.0.6",
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/anizm-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/anizm-source-v1.zip",
-      "sha256": "ffe088f0b3a494a4ebd8cb6bdae11fad03f90dde2b16d7c69ae4c3b1e08ef426",
-      "signature": "Y49cZRSuyfHlYfkfHUXG67V0n8gJYfB4CQ1AmA8e3KqjV82XkMgT9Qv8hyf24TQlPbj4inCGPjKFjU0BLSYdTA==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "41db6c76e496f51295b165e1570aefe2141c50e2a31c04e1b005fbcf9aec59b9",
+      "signature": "Mzbtsq1cclb++DBVwlyMrnGL1Aja/NQW0Rgra4h7cQtbO+5HlohM1tfjhdr4fA4Cm+qYEcb3UdP/n/TcmPMAkg==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
+        "1.0.6: Fix Home Hero carousel links to point to the anime detail page instead of /kategoriler/ links.",
         "1.0.5: Redesigned parser targeting .v3-hero-slide and .v3-episode-card, delivering full-resolution posters, backdrops, and populated episode shelves.",
         "1.0.4: Vibrant multi-shelf Home tab with Hero carousel, Top 10 anime, and latest episode shelves.",
         "1.0.3: Fix search query parsing and add title aliases.",
@@ -374,9 +381,9 @@
       "minAppVersion": "8.0.0",
       "packageUrl": "https://raw.githubusercontent.com/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/filmmakinesi-source-v1.zip",
       "packagePath": "/zzzzzzzzzztttt/turksinema-synthetiq/main/modules/filmmakinesi-source-v1.zip",
-      "sha256": "f7ed0383813e1df07a37a8054bbf9d6131abc6f7c8399e8ee3fadedd905ec0a3",
-      "signature": "Kgi66a2M6oKflcdwCSoH28ejCo57QJv8Tx3req2/2XxeOqK06iSCn9GAw2zS15bVA1AbBmx2hu8VP6odmwkU8g==",
-      "publishedAtMs": 1793308620029,
+      "sha256": "efd1f9b0785b4372cab18124f2c355a3b0a7b838a79646eb59638a941a85c5bc",
+      "signature": "blGxfKJlJnWcjVwdePiHmzUSPQJmfKWRTSXAIqZ+BtOR+C1oXsohSPhgmjujkAzvNRYx1m0S1FYOdUXMkTY+gA==",
+      "publishedAtMs": 1798620215413,
       "changelog": [
         "1.0.4: Structured multi-shelf Discovery Home with explicit Hero carousel, Top 10 rankings, and separate Movie & Series feeds.",
         "1.0.3: Vibrant multi-shelf Home tab with Hero carousel, Top 10 movies, and separate Movie and Series shelves.",
@@ -397,7 +404,7 @@
       }
     }
   ],
-  "signature": "hxukIyQk/83mI4alsjYAF6T8X59JlnTvTIjh3Wj8VKXpXFV/kbs1TIxbGiWxvY1x0BFpumhql2qpwxFO+DlNqw==",
+  "signature": "P6QkiZX6HHkE32eoGLvE7CDkYDXbGRt/1lQeR9bKVqM4kuCg7tt8/grt9Gxps1nOr9SPLnHagr+NpuJNzp+ZEQ==",
   "version": "1.0.0",
-  "updatedAt": "2026-10-29T21:17:00.029Z"
+  "updatedAt": "2026-12-30T08:43:35.412Z"
 }

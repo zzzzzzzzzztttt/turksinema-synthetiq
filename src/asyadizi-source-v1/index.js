@@ -260,7 +260,11 @@ async function extractDetails(id) {
       id: pageUrl,
       title,
       synopsis,
+      description: synopsis,
       posterUrl,
+      poster: posterUrl,
+      image: posterUrl,
+      coverUrl: posterUrl,
       releaseDate,
       rating,
       genres: genres.length ? genres : ['Asya Dizisi', 'K-Drama'],
@@ -495,15 +499,25 @@ async function resolveMailRu(embedUrl) {
  */
 async function resolveVidMoly(embedUrl) {
   try {
-    let cleanUrl = embedUrl;
-    if (cleanUrl.startsWith('//')) cleanUrl = 'https:' + cleanUrl;
+    let origUrl = embedUrl;
+    if (origUrl.startsWith('//')) origUrl = 'https:' + origUrl;
+    let cleanUrl = origUrl;
     if (cleanUrl.includes('vidmoly.to')) cleanUrl = cleanUrl.replace('vidmoly.to', 'vidmoly.biz');
     if (cleanUrl.includes('vidmoly.net')) cleanUrl = cleanUrl.replace('vidmoly.net', 'vidmoly.biz');
 
-    const html = await httpGet(cleanUrl, { 'Referer': BASE_URL + '/' });
-    if (!html) return null;
+    let html = await httpGet(cleanUrl, { 'Referer': BASE_URL + '/' });
+    let m = html ? html.match(/file:\s*["']([^"']+\.m3u8[^"']*)["']/) : null;
 
-    const m = html.match(/file:\s*["']([^"']+\.m3u8[^"']*)["']/);
+    // Fallback: try original host and follow JS redirect challenge (?ch=1&js=...) if present
+    if (!m && origUrl !== cleanUrl) {
+      html = await httpGet(origUrl, { 'Referer': BASE_URL + '/' });
+      const redir = html ? html.match(/location\.replace\(['"]([^'"]+)['"]\)/) : null;
+      if (redir && redir[1]) {
+        html = await httpGet(redir[1], { 'Referer': origUrl });
+      }
+      m = html ? html.match(/file:\s*["']([^"']+\.m3u8[^"']*)["']/) : null;
+    }
+
     if (m) {
       return {
         url: m[1],

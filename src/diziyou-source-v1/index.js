@@ -1,15 +1,15 @@
 /**
  * Diziyou Source Module - Synthetiq Player
- * Target: Diziyou (https://www.diziyou.one)
+ * Target: Diziyou (https://www.diziyou.love)
  * Contract Version 3 | contentType: video
  * Features:
  *   - Popular Foreign TV Series with Clean English Audio and Hardcoded Turkish Subtitles
  *   - Instant server-side search API (data_fetch)
- *   - Direct multi-bitrate HLS streams from storage.diziyou.one
+ *   - Direct multi-bitrate HLS streams from storage.diziyou.love
  *   - Flawless iOS AVPlayer playback with zero dual-audio track conflicts
  */
 
-const BASE_URL = 'https://www.diziyou.one';
+const BASE_URL = 'https://www.diziyou.love';
 
 function cleanText(text) {
   if (!text) return '';
@@ -126,7 +126,7 @@ async function searchResults(query) {
     if (items.length === 0) {
       const fallbackUrl = `${BASE_URL}/?s=${encodeURIComponent(q)}`;
       const fallbackHtml = await httpRequest(fallbackUrl);
-      const cardRegex = /<a[^>]+href="(https?:\/\/www\.diziyou\.one\/[^\/"]+\/)"[^>]*title="([^"]+)"/gi;
+      const cardRegex = /<a[^>]+href="(https?:\/\/www\.diziyou\.(?:love|one)\/[^\/"]+\/)"[^>]*title="([^"]+)"/gi;
       let fm;
       while ((fm = cardRegex.exec(fallbackHtml)) !== null) {
         const u = fm[1];
@@ -212,7 +212,7 @@ async function extractEpisodes(seriesUrl) {
     const episodes = [];
     const seen = new Set();
 
-    const epRegex = /<a[^>]+href="(https?:\/\/www\.diziyou\.one\/[^\/"]*-sezon-[^\/"]*-bolum\/)"[^>]*>/gi;
+    const epRegex = /<a[^>]+href="(https?:\/\/www\.diziyou\.(?:love|one)\/[^\/"]*-sezon-[^\/"]*-bolum\/)"[^>]*>/gi;
     let m;
 
     while ((m = epRegex.exec(html)) !== null) {
@@ -317,13 +317,13 @@ async function extractStreamUrl(episodeUrl) {
     // Fallback if no track tags in player HTML
     if (rawTracks.length === 0) {
       rawTracks.push({
-        src: `https://storage.diziyou.one/subtitles/${playerId}/tr.vtt`,
+        src: `https://storage.diziyou.love/subtitles/${playerId}/tr.vtt`,
         label: 'Türkçe',
         lang: 'tr',
         isDefault: true
       });
       rawTracks.push({
-        src: `https://storage.diziyou.one/subtitles/${playerId}/en.vtt`,
+        src: `https://storage.diziyou.love/subtitles/${playerId}/en.vtt`,
         label: 'English',
         lang: 'en',
         isDefault: false
@@ -363,7 +363,7 @@ async function extractStreamUrl(episodeUrl) {
       } catch (_) {}
     }
 
-    const streamUrl = `https://storage.diziyou.one/episodes/${playerId}/play.m3u8`;
+    const streamUrl = `https://storage.diziyou.love/episodes/${playerId}/play.m3u8`;
     const defaultQuality = '1080p';
 
     const servers = [{
@@ -445,7 +445,7 @@ async function discoveryHome() {
     const parts = html.split('<div class="listepisodes">');
     for (let i = 1; i < parts.length; i++) {
       const chunk = parts[i];
-      const linkMatch = chunk.match(/href="(https?:\/\/www\.diziyou\.one\/([^\/"]*?)-sezon-[^\/"]*-bolum\/)"/i);
+      const linkMatch = chunk.match(/href="(https?:\/\/www\.diziyou\.(?:love|one)\/([^\/"]*?)-sezon-[^\/"]*-bolum\/)"/i);
       if (!linkMatch) continue;
       const epHref = linkMatch[1];
       const rawSlug = linkMatch[2];

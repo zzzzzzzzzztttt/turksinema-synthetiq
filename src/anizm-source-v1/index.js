@@ -741,13 +741,22 @@ async function discoveryHome() {
     let hm;
     while ((hm = heroRegex.exec(html)) !== null) {
       const block = hm[1];
-      const linkMatch = block.match(/href="([^"]+)"/i);
+      const allHrefs = [...block.matchAll(/href="([^"]+)"/gi)].map(x => x[1]);
+      const seriesLink = allHrefs.find(h =>
+        !h.includes('/kategoriler/') &&
+        !h.includes('/temalar/') &&
+        !h.includes('/etiket/') &&
+        !h.includes('/arama') &&
+        !/-bolum-izle\/?$/i.test(h) &&
+        h !== '/' &&
+        h !== BASE_URL + '/'
+      ) || allHrefs.find(h => !h.includes('/kategoriler/') && !h.includes('/temalar/'));
       const titleMatch = block.match(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/i) ||
                          block.match(/class="[^"]*title[^"]*"[^>]*>([\s\S]*?)<\//i);
       const imgMatch = block.match(/<img[^>]+(?:src|data-v3-deferred-src)="([^"]+)"/i);
 
-      if (linkMatch && titleMatch && imgMatch) {
-        const href = makeAbsolute(linkMatch[1]);
+      if (seriesLink && titleMatch && imgMatch) {
+        const href = makeAbsolute(seriesLink).replace(/-\d+-bolum-izle\/?$/i, '');
         const title = cleanText(titleMatch[1]);
         const poster = makeAbsolute(imgMatch[1]);
         heroItems.push({

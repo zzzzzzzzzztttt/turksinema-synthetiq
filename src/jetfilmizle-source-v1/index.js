@@ -1,6 +1,6 @@
 /**
  * JetFilmizle Source Module - Synthetiq Player
- * Target: JetFilmizle (https://jetfilmizle.app)
+ * Target: JetFilmizle (https://jetfilmizle.uk)
  * Contract Version 3 | contentType: video
  * Features:
  *   - Fast structured JSON catalog search (/arama-json?q=)
@@ -13,7 +13,7 @@
  *   - 100% iOS JavaScriptCore safe (zero Buffer/atob dependencies)
  */
 
-const BASE_URL = 'https://jetfilmizle.app';
+const BASE_URL = 'https://jetfilmizle.uk';
 
 function cleanText(text) {
   if (!text) return '';
@@ -104,6 +104,7 @@ async function httpPost(url, body, customHeaders = {}) {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
     'Content-Type': 'application/x-www-form-urlencoded',
     'X-Requested-With': 'XMLHttpRequest',
+    'Origin': BASE_URL,
     'Referer': BASE_URL + '/',
     ...customHeaders
   };
@@ -161,10 +162,17 @@ async function searchResults(query) {
         const results = data.results || [];
         return results.map(item => {
           const title = cleanText(item.title) + (item.original_title ? ` (${cleanText(item.original_title)})` : '');
+          const cover = item.poster ? makeAbsolute(item.poster) : null;
+          const itemUrl = makeAbsolute(item.url);
           return {
-            id: makeAbsolute(item.url),
+            id: itemUrl,
+            url: itemUrl,
+            href: itemUrl,
             title: title || cleanText(item.title),
-            posterUrl: item.poster ? makeAbsolute(item.poster) : null,
+            posterUrl: cover,
+            poster: cover,
+            image: cover,
+            coverUrl: cover,
             year: parseInt(item.year, 10) || null,
             rating: parseFloat(item.rating) || null,
             type: item.type === 'dizi' ? 'tv' : 'movie'
@@ -240,7 +248,11 @@ async function extractDetails(id) {
       id: pageUrl,
       title,
       synopsis,
+      description: synopsis,
       posterUrl,
+      poster: posterUrl,
+      image: posterUrl,
+      coverUrl: posterUrl,
       releaseDate,
       rating,
       genres,
