@@ -1,0 +1,51 @@
+{
+  "id": "webdramaturkey-source-v1",
+  "name": "WebDramaTurkey",
+  "contentType": "video",
+  "language": "tr",
+  "contractVersion": 3,
+  "moduleVersion": "1.0.0",
+  "version": "1.0.0",
+  "moduleFamilyId": "webdramaturkey_source_v1",
+  "moduleIdentity": "SP-VID-987-WDTR",
+  "moduleIdentityNumber": 987,
+  "releaseTrack": "stable",
+  "presentation": {
+    "category": "Asian Dramas",
+    "purpose": "Korean, Chinese & Japanese Dramas, Movies, Shows & Anime with Ad-Free WDT FirePlayer HLS, VidMoly HLS & OK.ru Fallback",
+    "recommended": true,
+    "language": "Turkish Subtitles",
+    "languages": [
+      "sub"
+    ],
+    "iconUrl": "https://www.google.com/s2/favicons?domain=webdramaturkey2.com&sz=128"
+  },
+  "config": {
+    "language": "Turkish",
+    "contentLanguage": "tr",
+    "baseUrl": "https://webdramaturkey2.com",
+    "presentation": {
+      "category": "Asian Dramas",
+      "purpose": "Korean, Chinese & Japanese Dramas, Movies, Shows & Anime with Ad-Free WDT FirePlayer HLS, VidMoly HLS & OK.ru Fallback",
+      "recommended": true,
+      "language": "Turkish Subtitles",
+      "languages": [
+        "sub"
+      ],
+      "iconUrl": "https://www.google.com/s2/favicons?domain=webdramaturkey2.com&sz=128"
+    },
+    "runtime": {
+      "entry": "index.js",
+      "mode": "local"
+    },
+    "capabilities": {
+      "discovery_v1": true
+    },
+    "caps": {
+      "homeMaxResults": 120,
+      "maxResponseBytes": 5242880,
+      "timeoutMs": 30000,
+      "maxConcurrentRequests": 4
+    }
+  }
+}
